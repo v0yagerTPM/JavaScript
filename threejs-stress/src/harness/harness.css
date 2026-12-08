@@ -1,0 +1,226 @@
+/* Styles for the harness overlay, controls panel and messages. */
+
+html, body {
+	margin: 0;
+	height: 100%;
+	overflow: hidden;
+	background: #111;
+	color: #e8e8e8;
+	font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.harness-canvas {
+	display: block;
+	position: fixed;
+	inset: 0;
+}
+
+.harness-overlay,
+.harness-panel {
+	position: fixed;
+	z-index: 10;
+	background: rgba( 10, 12, 16, 0.82 );
+	border: 1px solid rgba( 255, 255, 255, 0.12 );
+	border-radius: 6px;
+	padding: 8px 10px;
+	backdrop-filter: blur( 4px );
+}
+
+.harness-overlay {
+	top: 8px;
+	left: 8px;
+	min-width: 270px;
+	pointer-events: none;
+}
+
+.harness-overlay-title {
+	font-weight: bold;
+	font-size: 13px;
+}
+
+.harness-overlay-backend {
+	color: #9ab;
+	margin-bottom: 4px;
+}
+
+.harness-overlay-table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+.harness-overlay-table td {
+	padding: 1px 0;
+}
+
+.harness-overlay-value {
+	text-align: right;
+	padding-left: 12px !important;
+	font-variant-numeric: tabular-nums;
+}
+
+.harness-panel {
+	top: 8px;
+	right: 8px;
+	width: 380px;
+	max-height: calc( 100vh - 40px );
+	overflow-y: auto;
+}
+
+.harness-description {
+	margin-bottom: 6px;
+	color: #cfd8e3;
+}
+
+.harness-renderer-switch {
+	margin-bottom: 8px;
+}
+
+.harness-renderer-switch a,
+.harness-blocking-message a {
+	color: #7cc4ff;
+}
+
+.harness-active-link {
+	font-weight: bold;
+	text-decoration: none;
+	color: #fff !important;
+	border-bottom: 2px solid #7cc4ff;
+}
+
+.harness-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 4px 0;
+}
+
+.harness-row > span {
+	width: 70px;
+	flex: none;
+}
+
+.harness-row input[type="range"] {
+	flex: 1;
+}
+
+.harness-row select {
+	flex: 1;
+	background: #222;
+	color: #eee;
+	border: 1px solid #444;
+	padding: 2px;
+}
+
+.harness-number {
+	width: 80px;
+	background: #222;
+	color: #eee;
+	border: 1px solid #444;
+}
+
+.harness-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 8px 0;
+}
+
+.harness-buttons button {
+	background: #2b3442;
+	color: #eee;
+	border: 1px solid #4a5568;
+	border-radius: 4px;
+	padding: 4px 8px;
+	cursor: pointer;
+	font: inherit;
+}
+
+.harness-buttons button:hover:not( :disabled ) {
+	background: #3a4658;
+}
+
+.harness-buttons button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.harness-status {
+	padding: 4px 6px;
+	background: rgba( 255, 255, 255, 0.05 );
+	border-radius: 4px;
+	min-height: 1.4em;
+}
+
+.harness-notes {
+	margin-top: 6px;
+	color: #aab;
+}
+
+.harness-notes:empty {
+	display: none;
+}
+
+.harness-notes ul {
+	margin: 4px 0;
+	padding-left: 18px;
+}
+
+.harness-results {
+	margin-top: 8px;
+	color: #bbb;
+}
+
+.harness-results table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 4px;
+}
+
+.harness-results th,
+.harness-results td {
+	text-align: right;
+	padding: 1px 4px;
+	border-bottom: 1px solid rgba( 255, 255, 255, 0.06 );
+}
+
+.harness-results th:first-child,
+.harness-results td:first-child,
+.harness-results th:nth-child( 2 ),
+.harness-results td:nth-child( 2 ) {
+	text-align: left;
+}
+
+.harness-warning-text {
+	color: #ffb347;
+}
+
+.harness-bad-value {
+	color: #ff6b6b;
+}
+
+.harness-blocking-message {
+	position: fixed;
+	z-index: 20;
+	top: 50%;
+	left: 50%;
+	transform: translate( -50%, -50% );
+	max-width: 640px;
+	max-height: 80vh;
+	overflow: auto;
+	background: #1d2230;
+	border: 2px solid #ffb347;
+	border-radius: 8px;
+	padding: 16px 24px;
+	font-size: 14px;
+}
+
+.harness-blocking-message h1 {
+	font-size: 18px;
+	color: #ffb347;
+	margin-top: 0;
+}
+
+.harness-blocking-message pre {
+	white-space: pre-wrap;
+	font-size: 11px;
+}

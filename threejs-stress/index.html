@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="data:,">
+	<title>three.js stress tests</title>
+	<style>
+		body {
+			margin: 0 auto;
+			max-width: 920px;
+			padding: 32px 24px;
+			background: #111418;
+			color: #e6e6e6;
+			font: 15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif;
+		}
+		h1 { margin-bottom: 4px; }
+		.subtitle { color: #9aa5b1; margin-top: 0; }
+		table { width: 100%; border-collapse: collapse; margin-top: 24px; }
+		th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #2a2f37; vertical-align: top; }
+		th { color: #9aa5b1; font-weight: 600; font-size: 13px; }
+		td.test-title { font-weight: 600; white-space: nowrap; }
+		td.links { white-space: nowrap; }
+		a { color: #7cc4ff; }
+		.not-built { color: #5d6670; }
+		.not-built a { display: none; }
+		.phase { color: #9aa5b1; font-size: 13px; }
+		code { background: #1f242c; padding: 1px 4px; border-radius: 3px; }
+		ul { color: #b8c1cc; }
+	</style>
+</head>
+<body>
+	<h1>three.js stress tests</h1>
+	<p class="subtitle">One small page per known limit. Raise the load until it breaks, then turn on a fix and see how far the breaking point moves.</p>
+
+	<ul>
+		<li>Every test runs on <code>?renderer=webgl</code> (WebGLRenderer) or <code>?renderer=webgpu</code> (WebGPURenderer).</li>
+		<li><b>Auto sweep</b> raises the load, holds each step about 3 s, and stops when the median frame time goes over 33 ms.</li>
+		<li>Results are kept across reloads per test. <b>Download results</b> saves CSV; <b>Copy results</b> copies a Markdown table.</li>
+		<li>Optional URL parameters: <code>dpr=2</code> (render at a pixel ratio of 2; the default is 1), <code>inspector=1</code> (three.js Inspector, WebGPU only).</li>
+		<li>Keep the tab visible and in front while sweeping. Browsers pause hidden tabs.</li>
+		<li>Frame times snap to your display refresh (16.7 / 33.3 / 50 ms at 60 Hz). For finer numbers, see the uncapped-Chrome command in README.md.</li>
+	</ul>
+
+	<table>
+		<thead>
+			<tr><th>Test</th><th>Limit it targets</th><th>Run</th></tr>
+		</thead>
+		<tbody id="test-list"></tbody>
+	</table>
+
+	<p class="phase" id="version-line"></p>
+
+	<script type="module">
+		import { REVISION } from 'three';
+		import { TEST_CATALOG } from './src/test-catalog.js';
+
+		const testListElement = document.getElementById( 'test-list' );
+
+		for ( const testEntry of TEST_CATALOG ) {
+
+			const rowElement = document.createElement( 'tr' );
+			if ( ! testEntry.isBuilt ) rowElement.className = 'not-built';
+
+			const testUrl = `./tests/${ testEntry.folder }/`;
+			const statusText = testEntry.isBuilt ? '' : ` (phase ${ testEntry.phase }, not built yet)`;
+			const webgpuOnlyText = testEntry.webgpuOnly ? ' <span class="phase">(WebGPU only)</span>' : '';
+
+			rowElement.innerHTML = `
+				<td class="test-title">${ testEntry.title }${ webgpuOnlyText }</td>
+				<td>${ testEntry.limit }<span class="phase">${ statusText }</span></td>
+				<td class="links">${ testEntry.isBuilt
+					? `<a href="${ testUrl }?renderer=webgl">WebGL</a> · <a href="${ testUrl }?renderer=webgpu">WebGPU</a>`
+					: '–' }</td>`;
+			testListElement.appendChild( rowElement );
+
+		}
+
+		document.getElementById( 'version-line' ).textContent = `Built against three.js r${ REVISION }.`;
+	</script>
+</body>
+</html>

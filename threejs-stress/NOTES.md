@@ -86,3 +86,24 @@ what the original brief assumed. It is updated as each phase finds more.
     transmission, WebGPU post stack or storage textures. No compute.
 17. **The npm package has no example assets.** It ships no models or textures (and no
     example HTML), so the skinned character and all textures are generated in code or by script.
+
+## Found while building Phase 1
+
+18. **WebGPURenderer adds an output pass by default.** When tone mapping is on or
+    the output colour space differs from the working space (sRGB output, which is
+    the default), it renders the scene into an internal framebuffer target and then
+    draws one full-screen triangle to tone-map and colour-convert it
+    (`Renderer.needsFrameBufferTarget`). WebGLRenderer does that conversion inside
+    every material's shader instead. So for the same scene WebGPU reads
+    **+1 draw call, +1 triangle, +1 geometry and +2 textures** (the framebuffer's
+    colour and depth). Measured on the baseline: WebGL 598 calls / 290,698 triangles,
+    WebGPU 599 / 290,699.
+19. **Shadow passes count in `renderer.info` on both renderers**, provided the harness
+    resets `info` once per frame (item 7). With N casters, draw calls ≈ 2N + 1.
+20. **Turning shadows on needs `renderer.shadowMap.enabled = true`** (off by default)
+    on both renderers. Unchanged from older versions; listed because forgetting it
+    makes a "shadowed" scene silently unshadowed.
+21. **Vite 8 (Rolldown):** `build.rollupOptions` is deprecated in favour of
+    `build.rolldownOptions`. Not a three.js change, but the config uses the new name.
+    `three` is also excluded from dependency pre-bundling (`optimizeDeps.exclude`) so
+    the dev server never reloads the page when a test lazily imports `three/webgpu`.
